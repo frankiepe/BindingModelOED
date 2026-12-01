@@ -33,6 +33,12 @@ class Boundaries(pints.Boundaries):
         self._lower_k2f = 1e-9
         self._upper_k2f = 1
 
+        self._lower_f1 = 1e-9
+        self._upper_f1 = 1e3
+
+        self._lower_f2 = 1e-9
+        self._upper_f2 = 1e3
+
         self._lower_hill = 0.2
         self._upper_hill = 2
 
@@ -95,6 +101,15 @@ class Boundaries(pints.Boundaries):
                 self._lower = np.append(self._lower, [self._lower_k2f, self._lower_hill])
                 self._upper = np.append(self._upper, [self._upper_k2f, self._upper_hill])
                 n_params = 4
+        elif self.which_model == '6f':
+            if self.fix_hill:
+                self._lower = np.append(self._lower, self._lower_f1, self._lower_f2)
+                self._upper = np.append(self._upper, self._upper_f1, self._upper_f2)
+                n_params = 4
+            else:
+                self._lower = np.append(self._lower, [self._lower_f1, self._lower_f2, self._lower_hill])
+                self._upper = np.append(self._upper, [self._upper_f1, self._upper_f2, self._upper_hill])
+                n_params = 5
         elif self.which_model == '10':
             if self.fix_hill:
                 self._lower = np.append(self._lower, [self._lower_kon, self._lower_k2f])
@@ -104,6 +119,15 @@ class Boundaries(pints.Boundaries):
                 self._lower = np.append(self._lower, [self._lower_kon, self._lower_k2f, self._lower_hill])
                 self._upper = np.append(self._upper, [self._upper_kon, self._upper_k2f, self._upper_hill])
                 n_params = 5
+        elif self.which_model == '10f':
+            if self.fix_hill:
+                self._lower = np.append(self._lower, [self._lower_kon, self._lower_f1, self._lower_f2])
+                self._upper = np.append(self._upper, [self._upper_kon, self._upper_f1, self._upper_f2])
+                n_params = 5
+            else:
+                self._lower = np.append(self._lower, [self._lower_kon, self._lower_f1, self._lower_f2, self._lower_hill])
+                self._upper = np.append(self._upper, [self._upper_kon, self._upper_f1, self._upper_f2, self._upper_hill])
+                n_params = 6
         elif self.which_model == '11':
             if self.fix_hill:
                 self._lower = np.append(self._lower, [self._lower_ku, self._lower_kt])
@@ -243,6 +267,25 @@ class Boundaries(pints.Boundaries):
                     for i in range(0, self.ts):
                         p[i+4] = unf(np.random.uniform(
                             f(self._lower_sigma), f(self._upper_sigma)))
+        elif self.which_model == '6f':
+            p[2] = unf(np.random.uniform(
+                f(self._lower_f1), f(self._upper_f1)))
+            p[3] = unf(np.random.uniform(
+                f(self._lower_f2), f(self._upper_f2)))
+            if self.fix_hill:
+                if self.likelihood:
+                    for i in range(0, self.ts):
+                        p[i+4] = unf(np.random.uniform(
+                            f(self._lower_sigma), f(self._upper_sigma)))
+                else:
+                    pass
+            else:
+                p[4] = unf(np.random.uniform(
+                    f(self._lower_hill), f(self._upper_hill)))
+                if self.likelihood:
+                    for i in range(0, self.ts):
+                        p[i+5] = unf(np.random.uniform(
+                            f(self._lower_sigma), f(self._upper_sigma)))
         elif self.which_model == '10':
             p[2] = unf(np.random.uniform(
                 f(self._lower_kon), f(self._upper_kon)))
@@ -261,6 +304,27 @@ class Boundaries(pints.Boundaries):
                 if self.likelihood:
                     for i in range(0, self.ts):
                         p[i+5] = unf(np.random.uniform(
+                            f(self._lower_sigma), f(self._upper_sigma)))
+        elif self.which_model == '10f':
+            p[2] = unf(np.random.uniform(
+                f(self._lower_kon), f(self._upper_kon)))
+            p[3] = unf(np.random.uniform(
+                f(self._lower_f1), f(self._upper_f1)))
+            p[4] = unf(np.random.uniform(
+                f(self._lower_f2), f(self._upper_f2)))
+            if self.fix_hill:
+                if self.likelihood:
+                    for i in range(0, self.ts):
+                        p[i+5] = unf(np.random.uniform(
+                            f(self._lower_sigma), f(self._upper_sigma)))
+                else:
+                    pass
+            else:
+                p[5] = unf(np.random.uniform(
+                    f(self._lower_hill), f(self._upper_hill)))
+                if self.likelihood:
+                    for i in range(0, self.ts):
+                        p[i+6] = unf(np.random.uniform(
                             f(self._lower_sigma), f(self._upper_sigma)))
         elif self.which_model == '11':
             p[2] = unf(np.random.uniform(

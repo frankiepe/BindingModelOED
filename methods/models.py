@@ -35,10 +35,12 @@ _model_files = {
     'm5': 'lei-2019-m5.mmt',
     'm5i': 'lei-2019-m5i.mmt',
     'm6': 'lei-2019-m6.mmt',
+    'm6f': 'lei-2019-m6f.mmt',
     'm7': 'lei-2019-m7.mmt',
     'm8': 'lei-2019-m8.mmt',
     'm9': 'lei-2019-m9.mmt',
     'm10': 'lei-2019-m10.mmt',
+    'm10f': 'lei-2019-m10f.mmt',
     'm11': 'lei-2019-m11.mmt',
     'm12': 'lei-2019-m12.mmt',  # Li et al. 2017 binding model
     'm13': 'lei-2019-m13.mmt',
