@@ -1,0 +1,6 @@
+data/
+outputs/
+pcpostprocess/
+syncropatch_export/
+__pycache__/
+.DS_Store

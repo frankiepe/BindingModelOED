@@ -1,0 +1,135 @@
+[[model]]
+author: Chon Lok Lei
+name: Lei_2019_37C_IKr_Model1
+# Initial values
+ikr.I = 0
+ikr.CI1 = 0
+ikr.CI2 = 0
+ikr.O = 0
+ikr.C1 = 1
+ikr.C2 = 0
+#ikr.D = 0
+ikr.ID = 0
+ikr.OD = 0
+ikr.CI1D = 0
+ikr.CI2D = 0
+ikr.C1D = 0
+ikr.C2D = 0
+
+[ikr]
+IKr = p13 * O * (membrane.V - nernst.EK)
+    in [pA]
+    oxmeta: membrane_rapid_delayed_rectifier_potassium_current
+
+k12 = p1 * exp(p2 * membrane.V)
+    in [mS/uF]
+k14 = p7 * exp(-p8 * membrane.V)
+    in [mS/uF]
+k21 = p3 * exp(-p4 * membrane.V)
+    in [mS/uF]
+k41 = p5 * exp(p6 * membrane.V)
+    in [mS/uF]
+k56 = p9 * exp(-p10 * membrane.V)
+    in [mS/uF]
+k65 = p11 * exp(p12 * membrane.V)
+    in [mS/uF]
+p1 =  2.18946233e-04 [mS/uF]
+    in [mS/uF]
+p2 =  5.80312859e-02 [1/mV]
+    in [1/mV]
+p3 =  3.15293505e-05 [mS/uF]
+    in [mS/uF]
+p4 =  4.60600433e-02 [1/mV]
+    in [1/mV]
+p5 =  9.84890320e-02 [mS/uF]
+    in [mS/uF]
+p6 =  2.38482284e-02 [1/mV]
+    in [1/mV]
+p7 =  1.45448368e-02 [mS/uF]
+    in [mS/uF]
+p8 =  2.58143247e-02 [1/mV]
+    in [1/mV]
+p9 = 5.22036011e-04 [mS/uF]
+    in [mS/uF]
+p10 = 3.66371848e-02 [1/mV]
+    in [1/mV]
+p11 = 1.29950835e-07 [mS/uF]
+    in [mS/uF]
+p12 = 2.63134386e-01 [1/mV]
+    in [1/mV]
+p13 = 1.07872314e+02 [nS]
+    in [nS]
+    oxmeta: membrane_rapid_delayed_rectifier_potassium_current_conductance
+
+dot(CI1) = -k12 * CI1 -k56 * CI1 + k21 * I + k41 * C1 - k14 * CI1 + k65 * CI2
+    in [1]
+dot(CI2) = -k65 * CI2 + k41 * C2 - k14 * CI2 + k56 * CI1
+    in [1]
+dot(I) = -k14 * I + k41 * O + k12 * CI1 - k21 * I - (kon * (D ^ hill) * I - koff * ID)
+    in [1]
+dot(O) = -k21 * O + k12 * C1 + k14 * I - k41 * O
+    in [1]
+
+#dot(D) = 0
+D = 0
+    in [nM]
+
+kon = 1e-4 [1/ms]
+    in [1/ms]
+koff = 1e-4 [1/ms]
+    in [1/ms]
+hill = 1 [1]
+    in [1]
+dot(ID) = -k14 * ID + k41 * OD + k12 * CI1D - k21 * ID + (kon * (D ^ hill) * I - koff * ID)
+    in [1]
+dot(OD) = -k21 * OD + k12 * C1D + k14 * ID - k41 * OD
+    in [1]
+dot(CI1D) = -k12 * CI1D -k56 * CI1D + k21 * ID + k41 * C1D - k14 * CI1D + k65 * CI2D
+    in [1]
+dot(CI2D) = -k65 * CI2D + k41 * C2D - k14 * CI2D + k56 * CI1D
+    in [1]
+dot(C1D) = - k41 * C1D + k14 * CI1D - k12 * C1D + k21 * OD + k65 * C2D - k56 * C1D
+    in [1]
+dot(C2D) = - k41 * C2D + k14 * CI2D + k56 * C1D - k65 * C2D
+    in [1]
+
+dot(C1) = - k41 * C1 + k14 * CI1 - k12 * C1 + k21 * O + k65 * C2 - k56 * C1
+    in [1]
+dot(C2) = - k41 * C2 + k14 * CI2 + k56 * C1 - k65 * C2
+#C = 1 - CI - I - O - OD - ID
+    in [1]
+
+[engine]
+time = 0 bind time
+    in [ms]
+pace = 0 bind pace
+
+[membrane]
+V = engine.pace
+    desc: membrane potential
+    in [mV]
+
+[extracellular]
+ko = 4 [mM]
+    in [mM]
+    oxmeta: extracellular_potassium_concentration
+    label K_o
+
+[intracellular]
+ki = 140 [mM]
+    in [mM]
+    oxmeta: intracellular_potassium_concentration
+    label K_i
+
+[physical_constants]
+F = 96485 [C/mol]
+    in [C/mol]
+R = 8314 [mJ/mol/K]
+    in [mJ/mol/K]
+T = 298.15 [K]
+    in [K]
+
+[nernst]
+EK = physical_constants.R * physical_constants.T / physical_constants.F * log(extracellular.ko / intracellular.ki)
+    in [mV]
+    oxmeta: potassium_reversal_potential
