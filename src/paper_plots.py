@@ -73,6 +73,7 @@ def main(model_num, prots, max_times, bounds, herg, output_folders, swps):
 
     mu_ys = []
     fitted_pars_full = []
+    """
     for output_folder in output_folders:
         # get mu_y for each dataset
         dfy = pd.read_csv(f"{output_folder}/control_fit.csv")
@@ -88,6 +89,7 @@ def main(model_num, prots, max_times, bounds, herg, output_folders, swps):
     csv_file_dual  = glob.glob(f'{output_folders[1]}/fits_dual/{model_num}_fit_*_points_{herg}.csv')[0]
     fitted_pars_dual, _ = funcs.get_fitted_pars(csv_file_dual)
     fitted_pars_full.append(fitted_pars_dual)
+    """
 
     # get fitted parameters and log-likelihood for all fit
     csv_file_all  = glob.glob(f'{output_folders[2]}/fits_all/{model_num}_fit_*_points_{herg}.csv')[0]
@@ -298,11 +300,11 @@ if __name__ == "__main__":
     for m in m_list:
         for conc, col in zip(concs, colrs):
             if i < 3:
-                ax1.plot(data1[conc]['time'], all_Z_pred[m][4][conc], color = col, alpha = 0.75, linewidth = 0.5, label = f'{conc}nM')
+                ax1.plot(data1[conc]['time'], all_Z_pred[m][0][conc], color = col, alpha = 0.75, linewidth = 0.5, label = f'{conc}nM')
                 #ax1.plot(data2[conc]['time'], all_Z_pred[m][8][conc], color = col, alpha = 0.75, linewidth = 0.5, label = f'{conc}nM')
                 i += 1
             else:
-                ax1.plot(data1[conc]['time'], all_Z_pred[m][4][conc], color = col, alpha = 0.75, linewidth = 0.5)
+                ax1.plot(data1[conc]['time'], all_Z_pred[m][0][conc], color = col, alpha = 0.75, linewidth = 0.5)
                 #ax1.plot(data2[conc]['time'], all_Z_pred[m][8][conc], color = col, alpha = 0.75, linewidth = 0.5)
 
     ### ax2: all fits cf. opt prot data ###
@@ -313,7 +315,7 @@ if __name__ == "__main__":
     # plot model (all) fits to optprot data
     for m in m_list:
         for conc, col in zip(concs, colrs):
-            ax2.plot(data2[conc]['time'], all_Z_pred[m][9][conc], color = col, alpha = 0.75, linewidth = 0.5)
+            ax2.plot(data2[conc]['time'], all_Z_pred[m][1][conc], color = col, alpha = 0.75, linewidth = 0.5)
             #ax2.plot(data3[conc]['time'], all_Z_pred[m][13][conc], color = col, alpha = 0.75, linewidth = 0.5)
 
     ### ax3: all fits cf. opt prot 2 data ###
@@ -323,7 +325,7 @@ if __name__ == "__main__":
     # plot model (all) fits to optprot 2 data
     for m in m_list:
         for conc, col in zip(concs, colrs):
-            ax3.plot(data3[conc]['time'], all_Z_pred[m][14][conc], color = col, alpha = 0.75, linewidth = 0.5)
+            ax3.plot(data3[conc]['time'], all_Z_pred[m][2][conc], color = col, alpha = 0.75, linewidth = 0.5)
         
     ### ax3: milnes fit llhoods ###
     milnes_llhoods = []
@@ -339,7 +341,7 @@ if __name__ == "__main__":
     ### ax4: optprot1/2+milnes fit llhoods ###
     full_llhoods = []
     for i, m in enumerate(m_list):
-        ax4.scatter([i], [all_llhoods[m][4]+all_llhoods[m][9]+all_llhoods[m][14]], marker = 'x', color = 'k', alpha = 0.8)
+        ax4.scatter([i], [all_llhoods[m][0]+all_llhoods[m][1]+all_llhoods[m][2]], marker = 'x', color = 'k', alpha = 0.8)
         #ax4.scatter([i], [all_llhoods[m][13]], marker = 'x', color = 'k', alpha = 0.8)
         #full_llhoods.append(all_llhoods[m][4]+all_llhoods[m][9]+all_llhoods[m][14])
     #ax4.scatter([np.argmax(dual_llhoods)], [max(dual_llhoods)], marker = 'x', color = 'r')
