@@ -1,15 +1,14 @@
+#!/bin/bash --login
+#SBATCH --job-name=paper_plots
+#SBATCH --time=02:00:00
+#SBATCH --partition=serial
+#SBATCH --mem=5G
+
 compound="quinidine"
 herg='2025_Frankie_staircase_25C'
 dataset1='20250801_MA_FP_RT_fast'
 dataset2='20251117_MA_FP_RT'
 dataset3='20260824_MA_FP_RT'
-
-#module use $HOME/.local/easybuild/modules/all
-#module load gcc-uoneasy/12.3.0
-#module load SUNDIALS/6.6.0-foss-2023a
-#module load anaconda-uoneasy/2023.09-0
-#source ~/.bashrc
-#conda activate env
 
 module purge
 module load apps/binapps/conda/miniforge3/26.3.2-3
