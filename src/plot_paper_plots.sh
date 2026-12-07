@@ -1,22 +1,26 @@
-compound="chlorpromazine"
+compound="quinidine"
 herg='2025_Frankie_staircase_25C'
 dataset1='20250801_MA_FP_RT_fast'
-dataset2='20251111_MA_FP_RT'
+dataset2='20251117_MA_FP_RT'
 dataset3='20260824_MA_FP_RT'
 
-module use $HOME/.local/easybuild/modules/all
-module load gcc-uoneasy/12.3.0
-module load SUNDIALS/6.6.0-foss-2023a
-module load anaconda-uoneasy/2023.09-0
-source ~/.bashrc
-conda activate env
+#module use $HOME/.local/easybuild/modules/all
+#module load gcc-uoneasy/12.3.0
+#module load SUNDIALS/6.6.0-foss-2023a
+#module load anaconda-uoneasy/2023.09-0
+#source ~/.bashrc
+#conda activate env
+
+module purge
+module load apps/binapps/conda/miniforge3/26.3.2-3
+conda activate myenv
 
 dir1="outputs/${dataset1}/${compound}"
 dir2="outputs/${dataset2}/${compound}"
 dir3="outputs/${dataset3}/${compound}"
 
 #models="['1','2','2i','3','4','5','5i','6','7','8','9','10','11','12','13']"
-models="['6','7','10','11']"
+models="['1','2i','6f','7','8','10f','11']"
 
 # Define windows by compound
 declare -A wins_all1

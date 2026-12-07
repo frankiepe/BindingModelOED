@@ -39,10 +39,12 @@ _pars_index = {
     '5': {'kon_o': 0, 'koff_o': 1, 'kon_i': 'NA', 'koff_i': 'NA', 'hill': 2},
     '5i': {'kon_o': 'NA', 'koff_o': 'NA', 'kon_i': 0, 'koff_i': 1, 'hill': 2},
     '6': {'kon_o': 0, 'koff_o': 1, 'kon_i': 0, 'koff_i': 1, 'hill': 3},
+    '6f': {'kon_o': 0, 'koff_o': 1, 'kon_i': 0, 'koff_i': 1, 'hill': 4},
     '7': {'kon_o': 0, 'koff_o': 1, 'kon_i': 2, 'koff_i': 3, 'hill': 4},
     '8': {'kon_o': 0, 'koff_o': 1, 'kon_i': 2, 'koff_i': 'MR', 'hill': 3},
     '9': {'kon_o': 0, 'koff_o': 1, 'kon_i': 2, 'koff_i': 'MR', 'hill': 3},
     '10': {'kon_o': 0, 'koff_o': 1, 'kon_i': 2, 'koff_i': 'MR', 'hill': 4},
+    '10f': {'kon_o': 0, 'koff_o': 1, 'kon_i': 2, 'koff_i': 'MR', 'hill': 5},
     '11': {'kon_o': 0, 'koff_o': 1, 'kon_i': 0, 'koff_i': 1, 'hill': 4},
     '12': {'kon_o': 0, 'koff_o': 1, 'kon_i': 0, 'koff_i': 1, 'hill': 3},
     '13': {'kon_o': 0, 'koff_o': 1, 'kon_i': 0, 'koff_i': 1, 'hill': 2}
